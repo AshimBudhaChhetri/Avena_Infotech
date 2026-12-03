@@ -1,0 +1,195 @@
+/* ==========================
+   Avena FAQ — Dark layout
+   ========================== */
+
+$ink: #0f1720;    // deep slate bg
+$soft: #5a6b70;   // muted text
+$aqua: #289bb6;   // brand accent
+$border: rgba(255,255,255,.14);
+
+$ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+.avena-faq-dark {
+  background: $ink;
+  padding: clamp(48px, 7vw, 110px) 0;
+  color: #e8eef2;
+}
+
+/* ---- layout spacing between columns on lg+ ---- */
+@media (min-width: 992px) {
+  .faqd-col-right { padding-left: 32px; }  // extra space between image and content
+}
+
+/* Image: narrower + sticky so it doesn't move */
+.faqd-figure {
+  margin: 0;
+  border-radius: 0px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  border: 1px solid rgba(255,255,255,.08);
+  max-width: 560px;        
+  width: 100%;
+  height: 800px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* keep image fixed in view when accordion expands */
+.faqd-sticky {
+  position: sticky;
+  top: 96px;               // adjust for your navbar height
+  align-self: flex-start;  // ensure sticky works inside the column
+  max-height: 65vh;        // avoid overly tall sticky
+}
+
+/* Heading */
+.faqd-label {
+  display: inline-block;
+  font-family: $ui;
+  font-weight: 800;
+  font-size: .8rem;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  background: rgba(255,255,255,.06);
+  color: #cfe7ef;
+  padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.faqd-title {
+  margin: 0 0 18px;
+  font-family: $ui;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+  font-size: clamp(1.6rem, 4vw, 3rem);
+}
+
+/* Accordion list */
+.faqd-list { display: flex; flex-direction: column; gap: 16px; }
+
+.faqd-item {
+  background: rgba(255,255,255,.04);
+  border: 1px solid $border;
+  border-radius: 12px;
+  overflow: hidden;
+
+  &.is-open {
+    .faqd-q { background: rgba($aqua, .18); border-bottom-color: rgba(255,255,255,.1); }
+    .faqd-toggle {
+      background: $aqua;
+      border-color: transparent;
+      .bar.v { height: 0; }        // minus state
+      .bar.h { background: #fff; }
+    }
+  }
+}
+
+/* Question row */
+.faqd-q {
+  width: 100%;
+  padding: 16px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid rgba($aqua,.7);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+}
+
+.faqd-num {
+  font-family: $ui;
+  font-weight: 800;
+  color: #dbe6ea;
+  opacity: .9;
+}
+
+.faqd-text {
+  font-family: $ui;
+  font-weight: 800;
+  color: #f7fafb;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+}
+
+/* Circular + / − toggle in brand aqua */
+.faqd-toggle {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid $border;
+  position: relative;
+  transition: background .18s ease, border-color .18s ease;
+
+  .bar {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: #eaf2f5;
+    border-radius: 2px;
+  }
+  .bar.h { width: 12px; height: 2px; }
+  .bar.v { width: 2px; height: 12px; }
+}
+
+/* Answer panel */
+.faqd-a {
+  overflow: hidden;
+  transition: max-height .25s ease;
+  will-change: max-height;
+  padding: 0 16px;
+
+  p {
+    margin: 12px 0 16px;
+    font-family: $body;
+    color: white;
+    line-height: 1.75;
+  }
+}
+
+/* Mobile tweaks */
+@media (max-width: 991.98px) {
+  .faqd-sticky { position: static; max-height: none; }
+  .faqd-title { margin-top: 8px; }
+}
+
+
+/* ========= Responsive: shrink FAQ image height only ========= */
+
+/* iPad Pro & below */
+@media (max-width: 1199.98px) {
+  .faqd-figure { height: 680px; }
+}
+
+/* Tablets (≤ 991.98px) */
+@media (max-width: 991.98px) {
+  /* sticky is already disabled in your file; just reduce height */
+  .faqd-figure { height: 520px; max-width: 100%; }
+}
+
+/* Large phones / small tablets (≤ 767.98px) */
+@media (max-width: 767.98px) {
+  .faqd-figure { height: 440px; }
+}
+
+/* Phones (≤ 575.98px) */
+@media (max-width: 575.98px) {
+  .faqd-figure { height: 340px; }
+}

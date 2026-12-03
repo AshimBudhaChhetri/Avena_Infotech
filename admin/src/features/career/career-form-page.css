@@ -1,0 +1,53 @@
+:root{
+  --bg:#f6f7fb; --ink:#1f2937; --muted:#6b7280; --card:#fff; --line:#e6e8ef;
+  --accent:#2563eb; --ring:rgba(37,99,235,.18); --radius:12px; --radius-lg:14px;
+}
+
+/* Minimal layout blending with background */
+.career-form-page.minimalist{
+  display:grid;
+  grid-template-columns: 1fr 340px;
+  gap:16px;
+  background:transparent;
+  padding:0;
+}
+@media (max-width: 1100px){ .career-form-page.minimalist{ grid-template-columns:1fr; } }
+.cf-left{ display:grid; gap:16px; }
+.cf-right{ display:grid; gap:16px; }
+
+/* Cards: border-only */
+.card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius-lg); padding:14px; }
+.card.slim{ padding:14px; }
+.card__title{ margin:2px 0 10px; font-weight:600; }
+
+/* Fields */
+.f{ display:grid; gap:6px; }
+.f__label{ color:var(--muted); font-size:13px; font-weight:500; }
+.f__input, .f__textarea, .career-form-page select{
+  border:1px solid var(--line); border-radius:var(--radius);
+  padding:10px 12px; font-size:15px; font-weight:400; background:#fff; outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.f__textarea{ min-height:96px; resize:vertical; }
+.f__input:focus, .f__textarea:focus, .career-form-page select:focus{
+  border-color:var(--accent); box-shadow:0 0 0 4px var(--ring);
+}
+
+/* Editor wrapper */
+.editor{ border:1px solid var(--line); border-radius:var(--radius); overflow:clip; background:#fff; }
+.editor .jodit-container{ border:none !important; }
+
+/* Buttons */
+.row{ display:flex; align-items:center; }
+.end{ justify-content:flex-end; }
+.gap{ gap:10px; }
+
+.btn{
+  appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink);
+  padding:9px 12px; border-radius:10px; cursor:pointer; font-weight:500;
+  transition:filter .15s, transform .06s, border-color .15s; box-shadow:none;
+}
+.btn:hover{ filter:brightness(1.03); }
+.btn:active{ transform:translateY(1px); }
+.btn.primary{ background:var(--accent); color:#fff; border-color:transparent; }
+.btn.btn--sm{ padding:7px 10px; font-size:14px; } /* smaller cancel */

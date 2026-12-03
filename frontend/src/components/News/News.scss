@@ -1,0 +1,197 @@
+/* Avena News styles */
+$teal: #073c44;   // dark primary
+$aqua: #289bb6;   // accent
+$ink: #0f1720;
+$white: #ffffff;
+
+$font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-content: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+.avena-news {
+  .dot-sep + .dot-sep::before {
+    content: "•";
+    color: black;
+    margin: 0 .5rem;
+  }
+
+  /* ---- Listing Card ---- */
+  .avena-blogCard {
+    background: #f7fafb;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0,0,0,.06);
+    transition: transform .25s ease, box-shadow .25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(0,0,0,.1);
+    }
+
+    &__media {
+      position: relative;
+      img {
+        width: 100%;
+        height: clamp(220px, 32vw, 360px);
+        object-fit: cover;
+        display: block;
+      }
+    }
+
+    &__tags {
+      position: absolute;
+      left: 20px;
+      bottom: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    &__body {
+      background: $white;
+      padding: 22px 22px 8px 22px;
+    }
+
+    &__meta {
+      color: $aqua;
+      font-family: $font-content;
+      font-size: .95rem;
+      margin-bottom: .35rem;
+    }
+
+    &__title {
+      margin: 0 0 .35rem;
+      font-family: $font-ui;
+      font-weight: 800;
+      color: $teal;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        &:hover { color: $aqua; }
+      }
+    }
+
+    &__excerpt {
+      color: #425256;
+      font-family: $font-content;
+      margin: 0 0 16px;
+    }
+
+    &__underline {
+      height: 4px;
+      width: 44px;
+      background: $aqua;
+      border-radius: 2px;
+      margin-left: 22px;
+      margin-bottom: 16px;
+    }
+  }
+
+  .avena-tag {
+    background: $aqua;
+    color: #fff;
+    border-radius: 3px;
+    padding: 6px 10px;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+  }
+
+  /* ---- Detail Page ---- */
+  .avena-post {
+    &__meta { margin-bottom: .5rem; }
+
+    &__title {
+      font-family: $font-ui;
+      font-weight: 800;
+      color: $teal;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      margin-bottom: .25rem;
+    }
+
+    &__byline {
+      color: $aqua;
+      font-family: $font-content;
+      margin-bottom: 1rem;
+    }
+
+    &__hero {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0,0,0,.06);
+      margin-bottom: 22px;
+      img { width: 100%; height: auto; display: block; }
+    }
+
+    &__body {
+      font-family: $font-content;
+      color: #25343a;
+      line-height: 1.75;
+
+      h4 {
+        font-family: $font-ui;
+        font-weight: 800;
+        color: $teal;
+        margin-top: 1.2rem;
+      }
+      ul { padding-left: 1.1rem; }
+      p { margin-bottom: .9rem; }
+    }
+  }
+
+  /* ---- Sidebar ---- */
+  .avena-sidebar {
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.06);
+
+    &__title {
+      font-family: $font-ui;
+      font-weight: 800;
+      color: $teal;
+      margin-bottom: .75rem;
+    }
+
+    &__list { margin: 0; }
+    &__item + &__item { margin-top: .75rem; }
+
+    &__link {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+
+      &:hover .avena-sidebar__title { color: $aqua; }
+    }
+
+    &__thumb {
+      border-radius: 8px;
+      overflow: hidden;
+      img { width: 100%; height: 64px; object-fit: cover; display: block; }
+    }
+
+    &__date {
+      font-size: .85rem;
+      color: $aqua;
+      font-family: $font-content;
+    }
+
+    &__title {
+      font-size: 1rem;
+      font-family: $font-ui;
+      font-weight: 700;
+      color: $teal;
+      line-height: 1.35;
+    }
+  }
+}
+
+
+.dot-sep {
+  color: black;
+}

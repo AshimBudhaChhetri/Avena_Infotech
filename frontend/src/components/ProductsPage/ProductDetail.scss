@@ -1,0 +1,336 @@
+/* ==========================
+   Product Detail (Avena)
+   ========================== */
+
+$ink: #0f1720;
+$soft: #5a6b70;
+$border: #e5e7eb;
+$panel: #ffffff;
+$aqua: #289bb6;
+$bg-muted: #f6f8f9;
+
+$ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+.avena-product-detail { background: #fff; }
+
+.pd-body { padding: clamp(40px, 6vw, 80px) 0; }
+
+/* LEFT */
+.pd-article {
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 14px 38px rgba(0,0,0,.05);
+  padding: clamp(16px, 2.2vw, 26px);
+}
+
+.pd-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pd-chip {
+  display: inline-block;
+  background: $bg-muted;
+  border: 1px solid $border;
+  color: $ink;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: $body;
+  font-weight: 800;
+  font-size: .82rem;
+}
+
+.pd-title {
+  margin: 0;
+  font-family: $ui;
+  font-weight: 900;
+  color: $ink;
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+}
+
+.pd-hero {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  border: 1px solid $border;
+  margin: 10px 0 14px;
+}
+
+.pd-content { font-family: $body; color: $ink; }
+.pd-desc { color: black !important; line-height: 1.8; margin-bottom: 8px; }
+
+.pd-bullets {
+  margin: 10px 0 14px;
+  padding-left: 1rem;
+
+  li {
+    margin-bottom: 6px;
+    color: $ink;
+    line-height: 1.7;
+  }
+}
+
+.pd-ctas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.pd-rich {
+  color: black;
+}
+
+.pd-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: .7rem 1rem;
+  background: $aqua;
+  color: #fff;
+  font-family: $ui;
+  font-weight: 800;
+  letter-spacing: .2px;
+  box-shadow: 0 10px 22px rgba($aqua,.28);
+  transition: transform .15s ease, box-shadow .2s ease;
+
+  &:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba($aqua,.36); }
+}
+
+.pd-btn-outline {
+  border: 2px solid $aqua;
+  border-radius: 12px;
+  padding: .66rem 1rem;
+  background: transparent;
+  color: $aqua;
+  font-family: $ui;
+  font-weight: 800;
+
+  &:hover { background: rgba($aqua, .08); }
+}
+
+/* RIGHT */
+.pd-sidebar {
+  position: sticky;     /* ← was relative */
+  top: 80px;            /* adjust to your header height */
+  display: grid;
+  align-content: start;
+  gap: 14px;            /* spacing between list, CTA, backlink */
+}
+
+/* The sidecard is no longer sticky; let it be normal block */
+.pd-sidecard {
+  position: static;     /* ← was sticky */
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 14px 38px rgba(0,0,0,.05);
+  padding: clamp(14px, 2vw, 20px);
+}
+
+.pd-sidecard__title {
+  font-family: $ui;
+  font-weight: 900;
+  color: $ink;
+  margin: 0 0 10px;
+  font-size: clamp(1rem, 2.2vw, 1.1rem);
+}
+
+.pd-side-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  li + li { margin-top: 10px; }
+}
+
+.pd-side-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  border: 1px solid $border;
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .18s ease, border-color .12s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: rgba($aqua, .45);
+    box-shadow: 0 10px 22px rgba(0,0,0,.06);
+  }
+}
+
+.pd-side-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid $border;
+}
+
+.pd-side-name {
+  font-family: $ui;
+  font-weight: 800;
+  color: $ink;
+  font-size: .95rem;
+}
+
+.pd-backlink {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: $body;
+  color: $aqua;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
+/* === Sidebar CTA card === */
+.pd-cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  margin-top: 14px;
+  box-shadow: 0 14px 38px rgba(0,0,0,.08);
+  border: 1px solid $border;
+  isolation: isolate; // ensure overlay layers correctly
+  min-height: 220px;
+
+  .pd-cta__bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    filter: brightness(.6);
+    transform: scale(1.06);
+  }
+
+  /* soft gradient wash above the image */
+  &::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(110% 80% at 10% 10%, rgba(255,255,255,.08) 0%, rgba(7,60,68,.35) 48%, rgba(7,60,68,.65) 100%);
+    mix-blend-mode: multiply;
+    z-index: 0;
+  }
+
+  .pd-cta__content {
+    position: relative;
+    z-index: 1;
+    padding: 22px;
+    display: grid;
+    align-content: center;
+    min-height: 220px;
+  }
+
+  .pd-cta__title {
+    margin: 0 0 14px 0;
+    font-family: $ui;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #fff;
+    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+    text-shadow: 0 6px 22px rgba(0,0,0,.35);
+  }
+
+  .pd-cta__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: $aqua;
+    color: #fff;
+    font-family: $ui;
+      width: max-content;      /* ← makes width fit the text */
+  white-space: nowrap;     /* keep one line */
+  padding: .75rem 1rem;
+    font-weight: 800;
+    letter-spacing: .2px;
+    padding: .85rem 1.15rem;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba($aqua, .35);
+    transition: transform .15s ease, box-shadow .2s ease, filter .15s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba($aqua, .45);
+      filter: brightness(.98);
+      color: #fff;
+      text-decoration: none;
+    }
+  }
+
+  .pd-cta__btnIcon {
+    display: inline-grid;
+    place-items: center;
+      width: 26px;
+  height: 26px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.18);
+    color: #fff;
+  }
+}
+
+/* keep the sticky spacing comfortable on tall screens */
+@media (min-width: 992px) {
+  .pd-sidebar {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+  }
+}
+
+
+/* Jodit rich text styling */
+.pd-rich {
+  color: #000 !important;         /* Force all text to black */
+  font-family: "Nunito", sans-serif;
+  line-height: 1.7;
+
+  /* Ensure nested text and inline elements inherit color */
+  * {
+    color: #000 !important;
+  }
+
+  /* Optional: improve formatting for Jodit content */
+  p {
+    margin-bottom: 1rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #000 !important;
+    margin-top: 1.25rem;
+    margin-bottom: .5rem;
+    font-weight: 700;
+  }
+
+  ul, ol {
+    margin-bottom: 1rem;
+    padding-left: 1.25rem;
+  }
+
+  li {
+    color: #000 !important;
+    margin-bottom: .5rem;
+  }
+
+  a {
+    color: #000 !important; /* makes links black */
+    text-decoration: underline;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1rem 0;
+  }
+}
+

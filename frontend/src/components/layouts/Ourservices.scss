@@ -1,0 +1,159 @@
+/* =========================================
+   Ourservices.scss — Avena Services (FULL)
+   ========================================= */
+
+$avena-teal:   #073c44;
+$avena-accent: #289BB6; // default icon color
+$avena-orange: #ff7a00; // hover icon color (punchier than #f7b500)
+$avena-white:  #ffffff;
+$avena-ink:    #111827;
+$avena-body:   #4b5563;
+$avena-card:   #ffffff;
+$avena-border: #e5e7eb;
+$avena-shadow: 0 12px 28px rgba(0,0,0,.08);
+
+$font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-content: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+.avena-services {
+  position: relative;
+  padding: 150px 0 84px;
+
+  /* ========= Header ========= */
+  .avena-services__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+
+    @media (max-width: 767.98px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+
+  .avena-services__title {
+    color: $avena-ink;
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0;
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    font-family: $font-ui;
+
+    span { color: $avena-accent; }
+  }
+
+  .avena-services__tagline {
+    margin: 6px 0 0;
+    color: $avena-body;
+    font-size: 1.05rem;
+    font-family: $font-content;
+    max-width: 520px;
+  }
+
+  /* ========= Grid ========= */
+  .avena-services__grid { margin-top: 18px; }
+
+  /* ========= Card ========= */
+  .avena-services__card {
+    background: $avena-card;
+    border-radius: 6px;
+    padding: 26px 26px 22px;
+    box-shadow: $avena-shadow;
+    border: 1px solid rgba(0,0,0,0.02);
+    transition: all .25s ease;
+    height: 100%;
+    position: relative;
+    cursor: pointer;
+
+    &:hover {
+      background: $avena-teal;
+      box-shadow: 0 16px 32px rgba(0,0,0,.2);
+      transform: translateY(-4px);
+    }
+
+    /* Icon circle + icon color on hover */
+    &:hover .avena-services__icon {
+      background: rgba($avena-white, .15);
+      color: $avena-orange; // icon color switches to orange
+      box-shadow: 0 8px 20px rgba($avena-orange, .3);
+      transform: scale(1.02);
+    }
+
+    &:hover .avena-services__icon i {
+      transform: scale(1.08);
+    }
+
+    /* Text color swaps on hover */
+    &:hover .avena-services__cardTitle,
+    &:hover .avena-services__text {
+      color: $avena-white;
+    }
+
+    &:hover .avena-services__divider {
+      background: rgba($avena-white, .25);
+    }
+  }
+
+  /* ========= Icon ========= */
+  .avena-services__icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 999px;
+    background: rgba($avena-accent, .1);
+    color: $avena-accent;            // default icon color
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(40,155,182,.12);
+    transition: all .25s ease;
+
+    /* For inline SVG fallback (if any remain) */
+    svg {
+      width: 50px; height: 50px;
+      stroke: currentColor;          // inherit color (accent → orange on hover)
+    }
+
+    /* Bootstrap Icons */
+    i {
+      font-size: 2.8rem;             // visually heavier
+      line-height: 1;
+      color: inherit;                 // inherit from container
+      transition: color .25s ease, transform .25s ease;
+
+      /* Faux thickness for outline-style icons (since font-weight doesn’t apply) */
+      -webkit-text-stroke: 0.45px currentColor;
+      text-shadow:
+        0 0 0.01px currentColor,
+        0 0 0.01px currentColor;
+    }
+  }
+
+  /* ========= Title & Text ========= */
+  .avena-services__cardTitle {
+    margin: 0 0 16px 0;
+    color: $avena-ink;
+    font-weight: 800;
+    font-size: 1.35rem;
+    font-family: $font-ui;
+    transition: color .25s ease;
+  }
+
+  .avena-services__divider {
+    height: 1px;
+    background: $avena-border;
+    margin: 12px 0 14px;
+    transition: background .25s ease;
+  }
+
+  .avena-services__text {
+    color: $avena-body;
+    line-height: 1.7;
+    margin: 0 0 16px 0;
+    min-height: 72px;
+    font-family: $font-content;
+    transition: color .25s ease;
+  }
+}

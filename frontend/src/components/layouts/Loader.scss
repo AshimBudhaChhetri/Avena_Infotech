@@ -1,0 +1,71 @@
+/* Static alignment screen (no animations) */
+$teal: #073c44;
+$aqua: #289BB6;
+
+.avena-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background:
+    radial-gradient(1200px 800px at 50% 30%, rgba(40,155,182,.08), transparent),
+    linear-gradient(180deg, #f7fbfc 0%, #eef6f8 100%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.avena-loader__inner {
+  width: min(78vw, 260px);
+  aspect-ratio: 1 / 1;
+  position: relative;
+}
+
+/* faint grid to help align pieces (toggle opacity or display) */
+.align-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(7,60,68,.06) 0px,
+      rgba(7,60,68,.06) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(7,60,68,.06) 0px,
+      rgba(7,60,68,.06) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+  border: 1px dashed rgba(7,60,68,.14);
+  border-radius: 10px;
+}
+
+/* pieces — no animation, just absolute layout */
+.part {
+  position: absolute;
+  opacity: 1;
+  z-index: 1;
+  /* center from the provided top/left in JSX via translate(-50%, -50%) */
+}
+
+.part--curve1 { z-index: 1; margin-top: 150px; } /* outer teal */
+.part--curve2 { z-index: 2; margin-top: 110px; } /* dark crescent over curve1 */
+.part--curve3 { z-index: 3; } /* bottom teal over others */
+
+.wordmark {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translateX(-25%);
+  z-index: 4;
+  opacity: 1;
+}
+
+/* Optionally make the background dimmer while aligning */
+/*
+.avena-loader { background: #fff; }
+.align-grid { opacity: .3; }
+*/

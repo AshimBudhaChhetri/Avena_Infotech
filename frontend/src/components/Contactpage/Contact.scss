@@ -1,0 +1,248 @@
+/* Contact Simple — matches screenshot structure with Avena theme */
+
+$teal: #073c44;
+$aqua: #289bb6;
+$ink: #0f1720;
+$soft: #5a6b70;
+$panel: white;
+
+$font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-content: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+.avena-contactSimple {
+  padding: clamp(56px, 7vw, 96px) 0;
+
+  .avena-contactSimple__title {
+    font-family: $font-ui;
+    font-weight: 800;
+    color: $ink;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  .avena-contactSimple__lead {
+    font-family: $font-content;
+    color: $soft;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 48ch;
+  }
+
+  .avena-contactSimple__list {
+    margin-top: 28px;
+
+    li { margin-bottom: 22px; }
+
+    i { color: $teal; margin-top: 2px; }
+
+    .avena-contactSimple__itemTitle {
+      font-family: $font-ui;
+      font-weight: 800;
+      color: $ink;
+      margin-bottom: 4px;
+    }
+
+    .avena-contactSimple__itemText {
+      font-family: $font-content;
+      color: $soft;
+    }
+  }
+
+  .avena-contactSimple__card {
+    background: $panel;
+    border-radius: 14px;
+    box-shadow: 20px 20px 24px 20px rgba(0,0,0,.06);
+  }
+
+  .avena-contactSimple__cardTitle {
+    font-family: $font-ui;
+    font-weight: 800;
+    color: $ink;
+  }
+
+  .avena-contactSimple__input {
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    font-family: $font-content;
+    padding: .9rem 1rem;
+
+    &:focus {
+      border-color: rgba($aqua, .65);
+      box-shadow: 0 0 0 .2rem rgba($aqua, .15);
+    }
+  }
+
+  .avena-contactSimple__btn {
+    background: $aqua;
+    color: #fff;
+    font-family: $font-ui;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    border-radius: 999px;
+    border: 0;
+    box-shadow: 0 10px 24px rgba($aqua, .25);
+    transition: transform .15s ease, box-shadow .2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba($aqua, .35);
+    }
+  }
+}
+
+/* ===== Map section below ===== */
+.avena-contactMap {
+  padding: 0 0 clamp(56px, 6vw, 80px);
+
+  .avena-contactMap__wrap {
+    position: relative;
+    width: 100%;
+    /* 21:9 feel on desktop, relax on mobile */
+    padding-top: 42%;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 14px 28px rgba(0,0,0,.08);
+
+    iframe {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 767.98px) {
+      padding-top: 65%; /* taller map on phones */
+    }
+  }
+}
+
+
+/* ===== Toast (floating notifications) ===== */
+.avena-toastContainer {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 1080; // above cards
+  pointer-events: none; // clicks pass-through except the toast
+}
+
+.avena-toast {
+  --toast-bg: #fff;
+  --toast-fg: #0f1720;
+  --toast-ring: rgba(40, 155, 182, .25); // aqua glow
+  --toast-accent: #289bb6;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 280px;
+  max-width: 360px;
+  padding: 14px 14px 12px 14px;
+  background: var(--toast-bg);
+  color: var(--toast-fg);
+  border-radius: 14px;
+  box-shadow: 0 14px 28px rgba(0,0,0,.12), 0 0 0 1px rgba(15,23,32,.06);
+  transform: translateY(-10px) scale(.98);
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity .2s ease, transform .2s ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 16px;
+    box-shadow: 0 0 0 0 var(--toast-ring);
+    pointer-events: none;
+    transition: box-shadow .25s ease;
+  }
+
+  &.is-visible::before { box-shadow: 0 0 0 4px var(--toast-ring); }
+
+  .avena-toast__icon {
+    font-size: 1.5rem;
+    line-height: 1;
+    margin-top: 2px;
+    color: var(--toast-accent);
+  }
+
+  .avena-toast__content {
+    flex: 1;
+  }
+
+  .avena-toast__title {
+    font-family: $font-ui;
+    font-weight: 800;
+    letter-spacing: .2px;
+  }
+
+  .avena-toast__message {
+    font-family: $font-content;
+    color: $soft;
+    margin-top: 2px;
+  }
+
+  .avena-toast__close {
+    background: transparent;
+    border: 0;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: #64748b;
+    padding: 4px;
+    border-radius: 8px;
+    transition: background .15s ease, transform .12s ease;
+
+    &:hover { background: rgba(0,0,0,.05); transform: rotate(90deg); }
+  }
+
+  .avena-toast__progress {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 10px;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(0,0,0,.06);
+    overflow: hidden;
+
+    &::after {
+      content: "";
+      position: absolute; inset: 0;
+      transform-origin: left;
+      animation: toastProgress 5s linear forwards;
+      background: var(--toast-accent);
+      opacity: .85;
+    }
+  }
+}
+
+/* Variants */
+.avena-toast--success { --toast-accent: #16a34a; --toast-ring: rgba(22, 163, 74, .18); }
+.avena-toast--error   { --toast-accent: #dc2626; --toast-ring: rgba(220, 38, 38, .18); }
+.avena-toast--info    { --toast-accent: #289bb6; --toast-ring: rgba(40, 155, 182, .18); }
+
+@keyframes toastProgress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* Small spinner for the submit button */
+.spinner {
+  display: inline-block;
+  width: 1em; height: 1em;
+  margin-right: .5em;
+  border: .14em solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .75s linear infinite;
+  vertical-align: -2px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,234 @@
+/* ================================
+   Products Page — Full SCSS
+   ================================ */
+
+/* ---- Brand tokens ---- */
+$ink: #0f1720;
+$soft: #5a6b70;
+$border: #e5e7eb;
+$panel: #ffffff;
+$aqua: #289bb6;        /* brand accent (use #ff7a00 if you want orange) */
+$bg-muted: #f6f8f9;
+
+$ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+/* ---- Page wrapper ---- */
+.avena-products-page { background: #fff; }
+
+/* --------------------------------
+   Switcher (Hardware / Software)
+   -------------------------------- */
+.products-switch {
+  padding: clamp(40px, 6vw, 82px) 0;
+  background: #fff;
+ 
+}
+
+.switcher {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.05);
+   margin-bottom: 50px;
+}
+
+.switcher__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: .7rem 1.15rem;
+  border-radius: 999px;
+  font-family: $ui;
+  font-weight: 800;
+  color: $soft;
+  letter-spacing: .2px;
+  transition: background .15s ease, color .15s ease, box-shadow .2s ease;
+
+  &.is-active {
+    background: $aqua;
+    color: #fff;
+    box-shadow: 0 10px 22px rgba($aqua, .28);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba($aqua,.6);
+    outline-offset: 2px;
+  }
+}
+
+/* --------------------------------
+   Section Head
+   -------------------------------- */
+.prod-head {
+  margin-top: 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.prod-title {
+  margin: 0;
+  font-family: $ui;
+  font-weight: 800;
+  color: $ink;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+}
+
+.prod-blurb {
+  margin: 0;
+  font-family: $body;
+  color: $soft;
+}
+
+/* --------------------------------
+   Grid (3-up desktop, 2-up tablet, 1-up mobile)
+   -------------------------------- */
+/* --------------------------------
+   Grid (3-up desktop, 2-up tablet, 1-up mobile)
+-----------------------------------*/
+.prod-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 48px;
+
+
+  .prod-card { grid-column: span 4; }
+
+  @media (max-width: 1199.98px) { gap: 22px; }
+  @media (max-width: 991.98px)  { .prod-card { grid-column: span 6; } }
+  @media (max-width: 575.98px)  { .prod-card { grid-column: span 12; } }
+}
+
+/* --------------------------------
+   Card (closer to the reference)
+-----------------------------------*/
+.prod-card {
+  position: relative;
+  background: $panel;
+//   border: 1px solid $border;
+  border-radius: 10px;
+  overflow: hidden;                     /* image bleeds to edges */
+  cursor: pointer;
+//   box-shadow: 0 18px 46px rgba(0,0,0,.08);
+  transition: transform .18s ease, box-shadow .22s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 60px rgba(0,0,0,.12);
+  }
+
+  &:focus,
+  &:focus-within {
+    outline: 2px solid rgba($aqua,.45);
+    outline-offset: 2px;
+  }
+  overflow: visible;
+}
+
+/* Top media: tall like the mock (slightly portrait) */
+.prod-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;              /* taller than 16/9 to match the look */
+  background-size: cover;
+  background-position: center;
+  display: block;
+  border-bottom: 0;
+}
+
+/* Info area — holds floating title slab + copy */
+.prod-info {
+  position: relative;
+  padding: 28px 20px 22px;
+  
+  
+}
+
+/* Floating white title slab overlapping the image */
+.prod-titlebox {
+  display: inline-block;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.12);
+  transform: translateY(-42px);         /* deeper overlap like the reference */
+  margin-left: -40px;
+  padding: 12px 15px;
+  position: relative;
+
+  /* left accent bar */
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0px;
+    bottom: 12px;
+    width: 5px;
+    height: 100%;
+    background: $aqua;                  /* keep your brand color; looks like the orange bar in the ref */
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+  }
+}
+
+/* Title text inside the slab */
+.prod-name {
+  margin: 0 0 0 12px;                   /* space from the accent bar */
+  font-family: $ui;
+  font-weight: 900;
+  color: $ink;
+  font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+  letter-spacing: .2px;
+  line-height: 1.2;
+}
+
+/* Blurb below (short & airy like the mock) */
+.prod-text {
+  margin: -18px 4px 12px;               /* pulled up under the floating slab */
+  font-family: $body;
+  color: $soft;
+  line-height: 1.75;
+  font-size: 20px;
+}
+
+/* Read more with the thin vertical pipe */
+.prod-read {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 6px 4px 0;
+  font-family: $ui;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: $aqua;
+  text-transform: uppercase;
+  font-size: .9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+
+  .pipe {
+    font-weight: 800;
+    line-height: 1;
+    transform: translateY(-1px);
+  }
+
+  &:hover { text-decoration: underline; }
+  &:focus-visible {
+    outline: 2px solid rgba($aqua,.45);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+span {
+  color: white;
+}

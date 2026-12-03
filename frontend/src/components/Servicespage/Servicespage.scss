@@ -1,0 +1,311 @@
+/* ================================
+   Services — List + Detail (FULL)
+   ================================ */
+
+$ink: #0f1720;
+$soft: #5a6b70;
+$border: #e5e7eb;
+$panel: #ffffff;
+$aqua: #289bb6;
+$bg-muted: #f6f8f9;
+
+$ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+.avena-services-page { background: #fff; }
+
+/* ===== List page section ===== */
+.services-section {
+  padding: clamp(40px, 6vw, 82px) 0;
+}
+
+.svc-intro { margin-bottom: 16px; }
+.svc-title {
+  margin: 0 0 6px;
+  font-family: $ui;
+  font-weight: 800;
+  color: $ink;
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+}
+.svc-blurb {
+  margin: 0;
+  font-family: $body;
+  color: $soft;
+}
+
+/* ===== Services Grid (3-up desktop, 2-up tablet, 1-up mobile) ===== */
+.svc-grid {
+  margin-top: 10px;                                /* match products spacing */
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 48px;                                       /* match products gap */
+
+  .svc-card { grid-column: span 4; }               /* 3 per row */
+
+  @media (max-width: 1199.98px) { gap: 22px; }
+  @media (max-width: 991.98px)  { .svc-card { grid-column: span 6; } }  /* 2-up */
+  @media (max-width: 575.98px)  { .svc-card { grid-column: span 12; } } /* 1-up */
+}
+
+/* ===== Service Card — EXACT like products reference ===== */
+.svc-card {
+  position: relative;
+  background: $panel;
+  border-radius: 10px;
+  overflow: visible;                                /* allow slab to float */
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .22s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 60px rgba(0,0,0,.12);        /* same hover lift */
+  }
+
+  &:focus,
+  &:focus-within {
+    outline: 2px solid rgba($aqua,.45);
+    outline-offset: 2px;
+  }
+}
+
+/* Top media — use the same ratio as products */
+.svc-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;                              /* EXACT like your products ref */
+  background-size: cover;
+  background-position: center;
+  display: block;
+  border-bottom: 0;
+}
+
+/* Content area — holds floating title slab + copy */
+.svc-info {
+  position: relative;
+  padding: 28px 20px 22px;                          /* match products */
+}
+
+/* Floating white title slab with LEFT BAR INSIDE (not outside) */
+.svc-meta {
+  display: inline-block;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.12);          /* same shadow as products */
+  transform: translateY(-42px);                     /* deeper overlap like products */
+  margin-left: -40px;                                /* negative shift like products */
+  padding: 12px 15px;
+  position: relative;
+
+  /* left accent bar INSIDE the slab (exact like your products code) */
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0px;
+    bottom: 12px;
+    width: 5px;
+    height: 100%;
+    background: $aqua;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+  }
+}
+
+/* Title text inside the slab */
+.svc-name {
+  margin: 0 0 0 12px;                               /* space from accent bar */
+  font-family: $ui;
+  font-weight: 900;
+  color: $ink;
+  font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+  letter-spacing: .2px;
+  line-height: 1.2;
+}
+
+/* Short blurb below (same spacing + size as products) */
+.svc-text {
+  margin: -18px 4px 12px;                           /* pulled up under slab */
+  font-family: $body;
+  color: $soft;
+  line-height: 1.75;
+  font-size: 20px;                                   /* match products */
+}
+
+/* “| READ MORE” with pipe (same sizing) */
+.svc-read {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 6px 4px 0;
+  font-family: $ui;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: $aqua;
+  text-transform: uppercase;
+  font-size: 17px;                                   /* match products */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  .pipe {
+    font-weight: 800;
+    line-height: 1;
+    transform: translateY(-1px);
+  }
+
+  &:hover { text-decoration: underline; }
+  &:focus-visible {
+    outline: 2px solid rgba($aqua,.45);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ===== Detail page (unchanged) ===== */
+.svc-detail { padding: clamp(40px, 6vw, 80px) 0; }
+
+.svc-article {
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 14px 38px rgba(0,0,0,.05);
+  padding: clamp(16px, 2.2vw, 26px);
+}
+
+.svc-detail__title {
+  margin: 0 0 10px;
+  font-family: $ui;
+  font-weight: 900;
+  color: $ink;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+}
+
+.svc-hero {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  border: 1px solid $border;
+  margin: 10px 0 14px;
+}
+
+.svc-content { font-family: $body; color: $ink; }
+.svc-desc { color: $soft; line-height: 1.8; margin-bottom: 8px; }
+
+.svc-bullets {
+  margin: 10px 0 14px;
+  padding-left: 1rem;
+
+  li { margin-bottom: 6px; color: $ink; line-height: 1.7; }
+}
+
+.svc-ctas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.svc-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: .7rem 1rem;
+  background: $aqua;
+  color: #fff;
+  font-family: $ui;
+  font-weight: 800;
+  box-shadow: 0 10px 22px rgba($aqua,.28);
+  transition: transform .15s ease, box-shadow .2s ease;
+
+  &:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba($aqua,.36); }
+}
+
+.svc-btn-outline {
+  border: 2px solid $aqua;
+  border-radius: 12px;
+  padding: .66rem 1rem;
+  background: transparent;
+  color: $aqua;
+  font-family: $ui;
+  font-weight: 800;
+
+  &:hover { background: rgba($aqua, .08); }
+}
+
+/* Sidebar */
+.svc-sidebar {
+  position: sticky;
+  top: 00px; /* adjust for navbar height */
+  align-self: start; /* ensures it sticks properly within grid layout */
+}
+
+.svc-sidecard {
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 14px 38px rgba(0,0,0,.05);
+  padding: clamp(14px, 2vw, 20px);
+}
+.svc-sidecard__title {
+  font-family: $ui;
+  font-weight: 900;
+  color: $ink;
+  margin: 0 0 10px;
+  font-size: clamp(1rem, 2.2vw, 1.1rem);
+}
+
+.svc-side-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  li + li { margin-top: 10px; }
+}
+
+.svc-side-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  border: 1px solid $border;
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .18s ease, border-color .12s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: rgba($aqua, .45);
+    box-shadow: 0 10px 22px rgba(0,0,0,.06);
+  }
+}
+
+.svc-side-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid $border;
+  position: sticky;
+}
+
+.svc-side-name {
+  font-family: $ui;
+  font-weight: 800;
+  color: $ink;
+  font-size: .95rem;
+}
+
+.svc-backlink {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: $body;
+  color: $aqua;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  position: sticky;
+}

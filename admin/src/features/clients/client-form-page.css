@@ -1,0 +1,51 @@
+/* src/features/clients/client-form-page.css */
+
+:root {
+  --clients-form-bg: #f6f7fb;
+  --clients-form-ink: #1f2937;
+  --clients-form-muted: #6b7280;
+  --clients-form-card: #fff;
+  --clients-form-line: #e6e8ef;
+  --clients-form-accent: #0f7a8a;
+  --clients-form-ring: rgba(37,99,235,.18);
+  --clients-form-radius: 12px;
+  --clients-form-radius-lg: 14px;
+}
+
+.clients-form-page.minimalist {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  background: transparent;
+  padding: 0;
+}
+@media (max-width: 1100px) {
+  .clients-form-page.minimalist {
+    grid-template-columns: 1fr;
+  }
+}
+
+.clients-left {
+  display: grid;
+  gap: 16px;
+}
+.clients-right {
+  display: grid;
+  gap: 16px;
+}
+
+/* Reuse .card, .card__title, .grid-2, .f, .f__label, .f__input,
+   .row, .end, .gap, .btn, .btn.primary, .btn.btn--sm from testimonial styles */
+
+.clients-preview {
+  margin-top: 10px;
+  border: 1px solid var(--clients-form-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fafafa;
+}
+.clients-preview img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

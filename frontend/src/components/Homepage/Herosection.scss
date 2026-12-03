@@ -1,0 +1,319 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+/* ===== COLORS ===== */
+$avena-teal: #073c44;
+$avena-dark-teal: #022b33;
+$avena-accent: #289bb6;
+$avena-white: #ffffff;
+$avena-grey: #4b5563;
+
+/* ===== WIDTH CONTROL ===== */
+$avena-hero-content-width: 640px !default;
+
+/* ===== HERO SECTION ===== */
+.avena-hero {
+  position: relative;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  margin-top: -75px; // keep desktop overlap if you had a tall navbar
+  margin-bottom: 100px;
+
+  .avena-hero__overlay {
+    /* Desktop overlay (kept exactly as your primary design) */
+    background: linear-gradient(
+      to right,
+      rgba(7, 60, 68, 1) 0%,
+      rgba(7, 60, 68, 1) 15%,
+      rgba(7, 60, 68, 0.4) 50%,
+      rgba(7, 60, 68, 0) 100%
+    );
+    width: 100%;
+    height: 100%;
+  }
+
+  .avena-hero__row { min-height: 100vh; }
+
+  .avena-hero__left {
+    color: $avena-white;
+    display: flex;
+    align-items: center;
+  }
+
+  .avena-hero__content {
+    padding: 56px 0 72px 0px;
+    width: 100%;
+    max-width: var(--hero-content-width, $avena-hero-content-width);
+
+    @media (max-width: 1200px) { padding-left: 60px; }
+    @media (max-width: 992px) { padding-left: 40px; max-width: 100%; }
+    @media (max-width: 768px) { padding: 40px 24px 48px 24px; }
+  }
+
+  .avena-hero__title {
+    font-weight: 800;
+    line-height: 1.08;
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    color: $avena-white;
+    margin-bottom: 18px;
+    text-shadow: 0 4px 22px rgba(0, 0, 0, 0.25);
+  }
+
+  .avena-hero__subtitle {
+    color: #d9ecef;
+    font-size: clamp(1.05rem, 1.15vw, 1.125rem);
+    max-width: 50ch;
+    margin-bottom: 28px;
+    opacity: 0.95;
+    font-family: "Nunito", sans-serif;
+  }
+
+  .avena-hero__actions {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    position: relative; // for shapes anchoring
+  }
+
+  .avena-hero__btn {
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    padding: 14px 22px;
+    border-radius: 0;
+    text-transform: uppercase;
+
+    &--solid {
+      background: $avena-accent;
+      color: $avena-white;
+      border: 0;
+
+      &:hover { background: darken($avena-accent, 6%); }
+    }
+
+    &--ghost {
+      background: transparent;
+      color: $avena-white;
+      border: 0;
+      padding-left: 0;
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; bottom: -4px;
+        width: 140px; height: 2px;
+        background: rgba(255, 255, 255, 0.55);
+        transition: width 0.2s ease;
+      }
+      &:hover::after { width: 160px; }
+    }
+  }
+
+  .avena-hero__right {
+    min-height: 88vh;
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  /* =========================================
+     FEATURE BOXES (bottom cards)
+     Desktop: floats overlapping the hero (as before)
+     Mobile: becomes a normal section right below hero
+  ========================================= */
+  .avena-hero__featurebar {
+    position: absolute;
+    left: 0; right: 0;
+    z-index: 5;
+    bottom: -160px;
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .avena-feature { margin-left: 50px; margin-right: 50px; }
+
+    .avena-feature__card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex: 1 1 50%;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      &--light { background: $avena-white; color: $avena-grey; }
+      &--dark {
+        background: $avena-teal; color: $avena-white; overflow: hidden;
+
+        /* angled accent */
+        &::after {
+          content: "";
+          position: absolute;
+          right: 0; bottom: 0;
+          width: 0; height: 0;
+          border-left: 60px solid transparent;
+          border-top: 60px solid $avena-accent;
+        }
+      }
+    }
+
+    .avena-feature__icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: $avena-accent;
+
+      &--ghost { background: rgba(255, 255, 255, 0.1); }
+
+      svg { width: 28px; height: 28px; }
+    }
+
+    .avena-feature__body { flex: 1; }
+
+    .avena-feature__title {
+      font-size: 2rem; font-weight: 700; margin: 0 0 8px 0;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .avena-feature__text {
+      font-size: 1.2rem; line-height: 1.6; margin-bottom: 12px; opacity: 0.9;
+      font-family: "Nunito", sans-serif;
+    }
+  }
+
+  /* --- Decorative shapes: hidden by default; only show on very large screens (≥1400px) --- */
+  .shape-hero, .shape-hero2, .shape-hero3 { display: none !important; pointer-events: none; }
+
+  @media (min-width: 1400px) {
+    .shape-hero, .shape-hero2, .shape-hero3 {
+      display: block !important; position: absolute; z-index: 2;
+    }
+    .shape-hero  { height: 200px; width: 110px; left: 150px; top: 200px; }
+    .shape-hero2 { height: 200px; width: 110px; left:   0px; bottom: 300px; }
+    .shape-hero3 { height: 170px; width:  90px; left: 100px; bottom: 140px; }
+  }
+}
+
+/* ======= RESPONSIVE RULES ======= */
+
+/* Tablet & down: let the hero auto-size vertically and remove overlap offset for feature cards */
+@media (max-width: 991.98px) {
+  .avena-hero {
+    margin-bottom: 0;                 // we’ll control spacing via featurebar below
+    .avena-hero__row { min-height: auto; }
+
+    // Make the overlay and hero start from the same place on smaller screens
+    // and keep the gradient simpler to avoid abrupt fade on tight widths
+    .avena-hero__overlay {
+      background: linear-gradient(
+        to bottom,
+        rgba(7, 60, 68, 0.96) 0%,
+        rgba(7, 60, 68, 0.88) 45%,
+        rgba(7, 60, 68, 0.0) 100%
+      );
+    }
+
+    // Center content vertically on mobile/tablet
+    .avena-hero__left {
+      min-height: 70vh;
+      align-items: center;
+    }
+
+    // Feature cards should appear immediately below the hero (no overlap)
+    .avena-hero__featurebar {
+      position: static;
+      bottom: auto;
+      margin-top: 0;         // immediate after hero
+      padding: 20px 0 28px;  // comfortable mobile spacing
+
+      .avena-feature {
+        margin-left: 0; margin-right: 0;
+      }
+
+      .avena-feature__card {
+        flex: 1 1 100%;
+        margin-bottom: 16px;
+        padding: 24px;
+      }
+    }
+  }
+
+  /* Add breathing room for the next section since we removed the old negative overlap */
+  .section-after-hero { padding-top: 16px; }
+}
+
+/* Small mobile tweaks: ensure the overlay aligns perfectly and content is centered */
+@media (max-width: 575.98px) {
+  .avena-hero {
+    margin-top: 0;               // avoid pulling hero under the navbar on very small devices
+    .avena-hero__left { min-height: 72vh; }
+    .avena-hero__content { padding: 32px 18px 40px 18px; }
+    .avena-hero__title { font-size: clamp(2rem, 8vw, 2.6rem); }
+    .avena-hero__subtitle { font-size: 1rem; }
+    .avena-hero__actions { gap: 12px; }
+  }
+}
+
+
+/* --- Decorative shapes (default: hidden on all small screens) --- */
+.shape-hero,
+.shape-hero2,
+.shape-hero3 {
+  display: none;
+  pointer-events: none;
+}
+
+/* ✅ Show + revert exact original positions on primary large screens */
+@media (min-width: 1400px) {
+  .avena-hero {
+    position: relative;
+
+    .shape-hero,
+    .shape-hero2,
+    .shape-hero3 {
+      display: block !important;
+      position: absolute;
+      z-index: 3; /* make sure above overlay but below content */
+      pointer-events: none;
+      transition: transform 0.2s ease-out;
+    }
+
+    /* ⬇️ Original exact coordinates restored */
+    .shape-hero {
+      height: 230px;
+      width: 130px;
+      left: -190px;
+      top: -400px;
+    }
+
+    .shape-hero2 {
+      height: 220px;
+      width: 120px;
+      left: -280px;
+      bottom: 00px;
+    }
+
+    .shape-hero3 {
+      height: 240px;
+      width: 110px;
+      left: -130px;
+      top: 00px;
+    }
+  }
+}
+
+/* ✅ Ensure no mobile/tablet override touches shapes */
+@media (max-width: 1399.98px) {
+  .shape-hero,
+  .shape-hero2,
+  .shape-hero3 {
+    display: none !important;
+  }
+}

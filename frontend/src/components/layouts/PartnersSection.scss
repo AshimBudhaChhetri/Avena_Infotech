@@ -1,0 +1,189 @@
+.avena-partners-section {
+  padding: 90px 0;
+  background: #f5f7fa;
+
+  &__header {
+    text-align: center;
+    max-width: 980px;
+    margin: 0 auto 55px;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background: #e9eef2;
+    color: #1d2734;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    border: 1px solid #dce3e9;
+  }
+
+  &__title {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    line-height: 1.12;
+    font-weight: 800;
+    color: #0f1724;
+    margin-bottom: 18px;
+
+    span {
+      color: #2ca3be;
+    }
+  }
+
+  &__subtitle {
+    font-size: 20px;
+    line-height: 1.7;
+    color: #6a7682;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px 34px;
+  }
+
+  &__item {
+    flex: 0 0 auto;
+  }
+
+  &__card {
+    position: relative;
+    width: 180px;
+    height: 70px;
+    background: #ffffff;
+    border: 1px solid #dde4ea;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 24px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    img {
+      // max-width: 100%;
+      // max-height: 60px;
+       max-height: 44px;
+  max-width: 150px;
+      object-fit: contain;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    &:hover img {
+      transform: scale(0.94);
+      opacity: 0.18;
+    }
+
+    &:hover .avena-partners-section__overlay {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+
+    span {
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: #15202b;
+    }
+  }
+
+  &__loading {
+    text-align: center;
+    font-size: 18px;
+    color: #667085;
+  }
+}
+
+@media (max-width: 1199px) {
+  .avena-partners-section {
+    &__title {
+      font-size: 46px;
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .avena-partners-section {
+    padding: 75px 0;
+
+    &__title {
+      font-size: 38px;
+    }
+
+    &__subtitle {
+      font-size: 18px;
+    }
+
+    &__card {
+      width: 165px;
+      height: 98px;
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .avena-partners-section {
+    padding: 65px 0;
+
+    &__badge {
+      font-size: 12px;
+      letter-spacing: 2px;
+      padding: 10px 20px;
+    }
+
+    &__title {
+      font-size: 30px;
+    }
+
+    &__subtitle {
+      font-size: 16px;
+    }
+
+    &__grid {
+      gap: 18px;
+    }
+
+    &__card {
+      width: 145px;
+      height: 88px;
+      padding: 14px 18px;
+
+      img {
+        max-height: 48px;
+      }
+    }
+
+    &__overlay span {
+      font-size: 14px;
+    }
+  }
+}

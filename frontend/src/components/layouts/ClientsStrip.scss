@@ -1,0 +1,168 @@
+/* Basic tokens – align with your global theme if needed */
+$border: #e5e7eb;
+$panel: #ffffff;
+$ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+  Arial, sans-serif;
+$body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif;
+$avena-ink: #0f1720;
+$avena-soft: #5a6b70;
+$avena-accent: #289bb6;
+
+.clientsStrip {
+  padding: clamp(48px, 6vw, 80px) 0;
+  background: #f9fafb;
+  border-top: 1px solid $border;
+}
+
+/* ===== HEADER ===== */
+
+.clientsStrip__head {
+  max-width: 720px;
+  margin: 0 auto clamp(28px, 4vw, 40px);
+}
+
+.clientsStrip__eyebrow {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #eef3f5;
+  border: 1px solid $border;
+  font-family: $ui;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $avena-ink;
+}
+
+.clientsStrip__title {
+  margin: 14px 0 8px;
+  font-family: $ui;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  color: $avena-ink;
+
+  span {
+    color: $avena-accent;
+  }
+}
+
+.clientsStrip__sub {
+  margin: 0;
+  font-family: $body;
+  color: $avena-soft;
+  line-height: 1.7;
+}
+
+/* Loading text */
+.clientsStrip__loading {
+  text-align: center;
+  font-family: $body;
+  color: $avena-soft;
+  padding: 12px 0 4px;
+}
+
+/* ===== LOGO STRIP ===== */
+
+/* Static mode (<= 6 logos): all logos on one line with equal gaps */
+.clientsStrip__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  overflow-x: auto; /* safe horizontal scroll for very small screens */
+  padding: 10px 4px;
+  scroll-behavior: smooth;
+  flex-wrap: nowrap; /* keep in one line */
+}
+
+/* Marquee mode (> 6 logos): same logo items in a moving container */
+.clientsStrip__marquee {
+  padding: 10px 0;
+
+  .rfm-marquee {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Single logo item (used in both static + marquee) */
+.clientsStrip__logo {
+  flex: 0 0 auto;
+}
+
+.clientsStrip__logoInner {
+  border-radius: 999px;
+  background: $panel;
+  border: 1px solid $border;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;
+  height: 70px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+}
+
+/* Image sizing:
+   - max-height keeps tall/short & wide logos balanced
+   - max-width stops crazy-wide logos from dominating
+   - object-fit: contain preserves the whole logo
+*/
+.clientsStrip__logoInner img {
+  display: block;
+  max-height: 44px;
+  max-width: 150px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(0.05);
+  opacity: 0.95;
+  transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+/* Hover feedback */
+.clientsStrip__logoInner:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+  filter: grayscale(0);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 767.98px) {
+  .clientsStrip {
+    padding: 32px 0;
+  }
+
+  .clientsStrip__row {
+    gap: 24px;
+  }
+
+  .clientsStrip__logoInner {
+    padding: 8px 18px;
+    height: 60px;
+  }
+
+  .clientsStrip__logoInner img {
+    max-height: 38px;
+    max-width: 130px;
+  }
+}
+
+@media (max-width: 480px) {
+  .clientsStrip__row {
+    gap: 18px;
+  }
+
+  .clientsStrip__logoInner {
+    height: 56px;
+    padding: 6px 16px;
+  }
+
+  .clientsStrip__logoInner img {
+    max-height: 34px;
+    max-width: 120px;
+  }
+}

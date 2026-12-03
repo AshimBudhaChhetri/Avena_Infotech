@@ -1,0 +1,231 @@
+/* About section — col-5 text + col-7 image stack */
+
+$avena-teal: #073c44;
+$avena-accent: #289BB6;
+$avena-ink: #0f1720;
+$avena-soft: #5a6b70;
+
+$shadow-lg: 0 22px 48px rgba(0,0,0,.16);
+$shadow-md: 0 14px 28px rgba(0,0,0,.12);
+
+/* Fonts */
+$font-ui:  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-content: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+.avena-about {
+  padding: 200px;
+
+  /* Content */
+  .avena-about__title {
+    margin: 0 0 12px;
+    font-family: $font-ui;
+    font-weight: 800;
+    color: $avena-ink;
+    line-height: 1.15;
+    letter-spacing: .2px;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+
+    span { color: $avena-accent; }
+  }
+
+  .avena-about__lead {
+    font-family: $font-content;
+    color: $avena-soft;
+    margin: 0 0 10px;
+    line-height: 1.7;
+    font-size: clamp(1.02rem, 1.1vw, 1.125rem);
+  }
+
+  .avena-about__text {
+    font-family: $font-content;
+    color: $avena-soft;
+    margin: 0 0 22px;
+    line-height: 1.8;
+    max-width: 60ch;
+  }
+
+  .avena-about__cta {
+    font-family: $font-ui;
+    background: $avena-accent;
+    color: #fff;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    padding: 14px 22px;
+    margin-top: 25px;
+    border-radius: 4px;
+    border: 0;
+    box-shadow: 0 8px 18px rgba(40,155,182,.28);
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .2s ease;
+
+    &:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(40,155,182,.35); }
+  }
+
+  /* Image stack area */
+  .avena-about__stack {
+    position: relative;
+    min-height: 550px; /* space for overlap */
+   
+  }
+
+  .avena-about__photo {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #f3f6f6;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    &--main {
+      /* Tall main image (right) */
+      top: 0;
+      right: 0;
+      width: min(450px, 90%);
+      aspect-ratio: 4 / 4;  /* tall look like the reference */
+      box-shadow: $shadow-lg;
+    }
+
+    &--overlap {
+      /* Smaller image overlapping on the left/bottom */
+      left: 100px;
+      bottom: -30px;
+      width: min(300px,72%);
+      aspect-ratio: 2 / 2;
+      box-shadow: $shadow-md;
+    }
+  }
+
+  /* Optional: stat badge */
+  .avena-about__stat {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    transform: translateY(20%);
+    background: $avena-accent;
+    color: #fff;
+    border-radius: 6px;
+    padding: 22px 26px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.14);
+    text-align: left;
+
+    .avena-about__statValue {
+      font-family: $font-ui;
+      font-weight: 800;
+      font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+      line-height: 1.1;
+    }
+    .avena-about__statLabel {
+      font-family: $font-content;
+      font-weight: 600;
+      font-size: .95rem;
+      opacity: .95;
+      margin-top: 4px;
+    }
+  }
+
+  /* Responsive tuning */
+  @media (max-width: 1199.98px) {
+    .avena-about__stack { min-height: 480px; }
+    .avena-about__photo--main { width: 80%; }
+    .avena-about__photo--overlap { width: 60%; }
+  }
+
+  @media (max-width: 991.98px) {
+    .avena-about__stack { min-height: 440px; }
+    .avena-about__photo--main { width: 78%; }
+    .avena-about__photo--overlap { width: 58%; }
+    .avena-about__stat { transform: translateY(10%); }
+  }
+
+  @media (max-width: 575.98px) {
+    .avena-about__stack { min-height: 380px; }
+    .avena-about__photo--main { width: 86%; }
+    .avena-about__photo--overlap { width: 66%; }
+    .avena-about__stat { position: static; transform: none; margin-top: 14px; display: inline-block; }
+  }
+}
+
+
+/* make the overlap card allow the shape to hang outside */
+.avena-about {
+  .avena-about__photo {
+    &--overlap {
+      overflow: visible; // override base overflow: hidden
+    }
+  }
+}
+
+/* position the decorative shape on the LEFT side of the overlap image */
+.shape-about {
+  position: absolute;
+  left: 45px;          /* negative to let it poke out */
+  top: 100%;             /* vertically center */
+  transform: translateY(-90%);
+  width: 110px;         /* set an actual size */
+  height: auto;
+  z-index: 2;           /* above the photo */
+  pointer-events: none; /* purely decorative */
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,.12));
+}
+
+/* responsive sizing so it stays proportional */
+@media (max-width: 991.98px) {
+  .shape-about { width: 90px; left: -14px; }
+}
+@media (max-width: 575.98px) {
+  .shape-about { width: 72px; left: -10px; }
+}
+
+
+/* ============================
+   iPad Pro & smaller: show one image, no shape
+   ============================ */
+@media (max-width: 1199.98px) {
+  .avena-about {
+    padding: 120px 32px; /* lighter side padding on responsive */
+  }
+
+  .avena-about__stack {
+    min-height: auto;   /* drop fixed canvas height */
+    position: relative;
+    padding-top: 0;
+  }
+
+  /* Force a single, clean image */
+  .avena-about__photo {
+    position: relative;     /* undo absolute stack layout */
+    overflow: hidden;
+
+    &--main {
+      position: relative !important;
+      top: auto; right: auto; left: auto; bottom: auto;
+      width: 100%;
+      max-width: 560px;      /* nice cap for tablets/large phones */
+      margin: 0 auto;        /* center it */
+      aspect-ratio: 4 / 4;   /* keep your tall vibe */
+      box-shadow: 0 14px 28px rgba(0,0,0,.12);
+      transform: none;
+    }
+
+    &--overlap {
+      display: none !important; /* hide the second image */
+    }
+  }
+
+  /* hide decorative shape */
+  .shape-about {
+    display: none !important;
+  }
+}
+
+/* Phones: a bit tighter spacing, still one image only */
+@media (max-width: 575.98px) {
+  .avena-about { padding: 72px 18px; }
+  .avena-about__photo--main { max-width: 100%; }
+}

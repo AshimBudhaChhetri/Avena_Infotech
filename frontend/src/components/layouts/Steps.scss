@@ -1,0 +1,104 @@
+/* ===== Brand tokens ===== */
+$ink: #0f1720;
+$soft: #5a6b70;
+$aqua: #289bb6;
+$panel: #ffffff;
+
+$ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+.avena-steps {
+  padding: clamp(56px, 7vw, 96px) 0;
+  background: #fff;
+
+  .steps-head {
+    max-width: 900px;
+    margin: 0 auto clamp(28px, 3vw, 40px);
+  }
+
+  .steps-title {
+    font-family: $ui;
+    font-weight: 900;
+    color: $ink;
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    letter-spacing: .2px;
+    margin: 0 0 8px;
+    span { color: $aqua; }
+  }
+
+  .steps-sub {
+    font-family: $body;
+    color: $soft;
+    line-height: 1.8;
+    margin: 0 auto;
+    max-width: 70ch;
+  }
+
+  /* ===== Cards ===== */
+  .step-card {
+    background: transparent;
+    text-align: center;
+    transition: transform .3s ease;
+  }
+
+  /* create the zig-zag up/down stagger effect */
+  .col-lg-3:nth-child(odd) .step-card {
+    margin-top: -30px;
+  }
+  .col-lg-3:nth-child(even) .step-card {
+    margin-top: 30px;
+  }
+
+  .step-no {
+    width: 80px;
+    height: 80px;
+    border-radius: 999px;
+    font-size: 23px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    font-family: $ui;
+    font-weight: 800;
+    color: $aqua;
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(0,0,0,.08);
+  }
+
+  .step-title {
+    font-family: $ui;
+    font-weight: 800;
+    color: $ink;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    margin: 0 0 8px;
+  }
+
+  .step-blurb {
+    font-family: $body;
+    color: $soft;
+    line-height: 1.7;
+    margin: 0 0 10px;
+    min-height: 72px;
+  }
+
+  .step-link {
+    display: inline-block;
+    font-family: $ui;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .2px;
+    color: $aqua;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  /* smaller devices → remove offset for clean stacking */
+  @media (max-width: 991.98px) {
+    .col-lg-3:nth-child(odd) .step-card,
+    .col-lg-3:nth-child(even) .step-card {
+      margin-top: 0;
+    }
+  }
+}

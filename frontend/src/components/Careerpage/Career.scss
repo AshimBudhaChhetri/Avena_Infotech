@@ -1,0 +1,185 @@
+/* Careers page — Avena theme */
+
+$teal: #073c44;
+$aqua: #289bb6;
+$ink: #0f1720;
+$soft: #5a6b70;
+$border: #e5e7eb;
+$chipbg: #f5f7f8;
+
+$font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-content: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+.avena-careers {
+  padding: clamp(56px, 7vw, 96px) 0;
+
+  .avena-careers__title {
+    font-family: $font-ui;
+    font-weight: 800;
+    color: $ink;
+    font-size: clamp(1.9rem, 3.2vw, 2.4rem);
+    margin: 0 0 10px;
+
+    span {
+      color: $aqua;
+    }
+  }
+
+  .avena-careers__lead {
+    font-family: $font-content;
+    color: $soft;
+    margin: 0 0 24px;
+    max-width: 80ch;
+    line-height: 1.7;
+  }
+}
+
+/* Job card */
+.avena-job {
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 18px 20px 16px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+  }
+
+  .avena-job__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .avena-job__logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: none;
+    display: grid;
+    place-items: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    &--placeholder {
+      font-family: $font-ui;
+      font-weight: 800;
+      color: $aqua;
+      font-size: 1.05rem;
+    }
+  }
+
+  .avena-job__meta {
+    .avena-job__company {
+      font-family: $font-content;
+      color: $soft;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .avena-job__title {
+      font-family: $font-ui;
+      font-weight: 800;
+      color: $ink;
+      font-size: 1.06rem;
+      margin-bottom: 6px;
+    }
+
+    .avena-job__posted {
+      font-family: $font-content;
+      color: $soft;
+      font-size: 0.92rem;
+    }
+  }
+
+  .avena-job__apply {
+    border: 1px solid $border;
+    background: #fff;
+    color: $ink;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    transition: all 0.18s ease;
+
+    &:hover {
+      color: #fff;
+      background: $aqua;
+      border-color: $aqua;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba($aqua, 0.25);
+    }
+  }
+
+  .avena-job__divider {
+    margin: 14px 0 12px;
+    border-color: $border;
+    opacity: 1;
+  }
+
+  .avena-job__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .avena-job__chip {
+    background: $chipbg;
+    border: 1px solid $border;
+    color: $ink;
+    font-family: $font-content;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    user-select: none;
+  }
+
+  .avena-job__footer {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .avena-job__deadlineLabel {
+    font-family: $font-ui;
+    font-weight: 800;
+    color: $ink;
+  }
+
+  .avena-job__deadline {
+    font-family: $font-content;
+    color: $soft;
+  }
+}
+
+
+.career-empty {
+  text-align: center;
+  padding: 80px 20px;
+  background: #f8fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
+  max-width: 700px;
+  margin: 60px auto;
+
+  &__title {
+    font-family: "DM Sans", sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    color: #0f1720;
+    margin-bottom: 10px;
+  }
+}

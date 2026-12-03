@@ -1,0 +1,99 @@
+$teal: #073c44;
+$accent: #289BB6; // updated accent
+$white: #ffffff;
+$text: #d9ecef;
+
+.avena-reasons {
+  position: relative;
+  padding: clamp(56px, 8vw, 96px) 0;
+
+  /* Background image covers entire section */
+  background-image: var(--reasons-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Teal tint overlay for readability */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 60, 68, 0.88); /* adjust opacity if you want more/less tint */
+    pointer-events: none;
+  }
+
+  .container { position: relative; z-index: 1; }
+
+  /* Heading */
+  .avena-reasons__title {
+    color: $white;
+    margin: 0;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: .2px;
+    font-size: clamp(2rem, 4vw, 3rem);
+
+    span { color: $accent; }
+  }
+
+  /* CTA */
+  .avena-reasons__cta {
+    background: $accent;
+    color: $white;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    padding: 14px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(40, 155, 182, .28); /* accent shadow */
+    transition: transform .15s ease, box-shadow .2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(40, 155, 182, .35);
+    }
+  }
+
+  /* Cards */
+  .avena-reasons__card { color: $text;  padding-top: 50px; }
+
+  /* Tick + title on the same line */
+  .avena-reasons__titleRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avena-reasons__check {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    display: inline-grid;
+    place-items: center;
+    color: $accent;
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .avena-reasons__cardTitle {
+    margin: 0;
+    color: $white;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+  }
+
+  .avena-reasons__divider {
+    height: 1px;
+    width: 100%;
+    background: rgba(255, 255, 255, .18);
+    margin: 14px 0 18px;
+  }
+
+  .avena-reasons__text {
+    margin: 0;
+    opacity: .92;
+    line-height: 1.7;
+    max-width: 42ch;
+  }
+}
